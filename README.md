@@ -7,7 +7,9 @@ reach it).
 
 Runs on the **oneplus-enchilada** postmarketOS host (a Talos/k8s node), taking
 the Bluetooth controller over the **raw HCI user channel** — no BlueZ/bluetoothd.
-Built on the [`bluetooth-host`](https://crates.io/crates/bluetooth-host) crate.
+Built on the `bluetooth-host` crate
+([crates.io](https://crates.io/crates/bluetooth-host) ·
+[source](https://github.com/pulzar-net/bluetooth-bridge)).
 
 ## Why not BlueZ
 
@@ -70,6 +72,9 @@ was first bonded to.
 
 ## Dependency note
 
-`bluetooth-host` is below the usual popularity bar (1★) and is used here under an
-explicit, recorded exception, because it is the only Rust stack that does
-peripheral + SMP bonding + CCCD persistence over the Linux HCI user channel.
+`bluetooth-host`
+([crates.io](https://crates.io/crates/bluetooth-host) ·
+[github](https://github.com/pulzar-net/bluetooth-bridge)) is a young crate, but
+it is the only Rust stack that does peripheral + SMP bonding + CCCD persistence
+over the Linux HCI user channel — which is exactly what makes the reboot-proof
+wake possible.
