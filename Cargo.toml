@@ -1,0 +1,18 @@
+[package]
+name = "btremote-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+
+[dependencies]
+# BLE host stack over raw HCI (user channel), no BlueZ. Persists bonds + CCCD.
+# NOTE: niche crate (1 star) — used by explicit user exception; see memory.
+bluetooth-host = { version = "0.2", default-features = false }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[profile.release]
+opt-level = 2
+lto = false
+strip = true

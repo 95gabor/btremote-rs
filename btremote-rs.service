@@ -1,0 +1,22 @@
+[Unit]
+Description=HA TV Remote (Rust BLE-HID wake via bluetooth-host, no BlueZ)
+# We take the HCI user channel exclusively; bluetoothd must not hold hci0.
+Conflicts=bluetooth.service
+# radio-off.service rfkill-blocks BT at boot; start after it, then unblock.
+After=network.target radio-off.service bluetooth.service
+
+[Service]
+Type=simple
+# Free and quiesce the controller so the HCI user-channel bind succeeds.
+ExecStartPre=-/bin/sh -c 'systemctl stop bluetooth'
+ExecStartPre=-/bin/sh -c 'rfkill unblock bluetooth'
+ExecStartPre=-/usr/bin/script -qec 'btmgmt power off' /dev/null
+ExecStart=/opt/btremote-rs/btremote-rs
+Environment=RUST_LOG=info
+# CAP_NET_ADMIN is needed for the user channel; running as root provides it.
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=40
+
+[Install]
+WantedBy=multi-user.target
